@@ -3,7 +3,7 @@
 
 # P1
 
-**BLABLA BLA
+
 et program til at skjule og ekstrahere data i billedere, via stenografi og cryptering.**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
