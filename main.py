@@ -34,7 +34,7 @@ def save_embedded_img(new_img):
     result = Image.fromarray(new_img)
     result.save("result.png")
     return 1
-
+#Tjekker om billedet er stort nok til at indeholde teksten.
 def check_input_against_img(img, text):
     text_bit_length = len(text_to_bits(text))
     img_bit_length = rgb_img_to_array(img).size
