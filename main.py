@@ -66,7 +66,7 @@ if __name__ == "__main__":
 
     print("")
 
-    img = Image.open("California_quail.png")
+    img = Image.open("hotensia.png")
     print(rgb_img_to_array(img).shape)
 
     print("")
