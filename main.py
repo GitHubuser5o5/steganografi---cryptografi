@@ -1,4 +1,6 @@
 import numpy as np
+
+#Python Imaging Library (PIL) bruges til at arbejde med billeder.
 from PIL import Image
 
 
@@ -25,6 +27,16 @@ def embed_bits(img, text):
     text_bits = text_to_bits(text)
     n = len(text_bits)
     valgte_pixels = flat_img_array[:n]
+
+
+    # Bitvis OG operator bruges til at rydde LSB i valgte pixels.
+    # Eksempel:
+      #10011011   (Pixelværdi: 155)
+      #11111110   (Masken 0xFE: 254)
+      #----------
+      # 10011010   (Resultat: 154 -> gemmes i ryddet_lsb_pixels)
+      # Det vil sige at den tvinger den sidste bit til 0, hvilket gør det muligt at gemme vores tekstbit i LSB.
+
     ryddet_lsb_pixels = valgte_pixels & 0xFE
     nyt = ryddet_lsb_pixels | text_bits
     flat_img_array[:n] = nyt
@@ -34,7 +46,7 @@ def save_embedded_img(new_img):
     result = Image.fromarray(new_img)
     result.save("result.png")
     return 1
-
+#Tjekker om billedet er stort nok til at indeholde teksten.
 def check_input_against_img(img, text):
     text_bit_length = len(text_to_bits(text))
     img_bit_length = rgb_img_to_array(img).size
