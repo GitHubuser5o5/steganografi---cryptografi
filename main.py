@@ -60,4 +60,3 @@ if __name__ == "__main__":
     print("")
 
     save_embedded_img(embed_bits(img, text))
-    print(rgb_img_to_array(Image.open("result.png")).reshape(-1)[:16])
