@@ -71,7 +71,12 @@ if __name__ == "__main__":
 
     print("")
 
+    # Kontrollerer om billedet er stort nok til at indeholde teksten.
+    check_input_against_img(img, text)
+
+    # Hvis kontrollen lykkes, fortsætter vi med at embedde teksten i billedet og gemme det nye billede.
     save_embedded_img(embed_bits(img, text))
+
 
     original = rgb_img_to_array(img).reshape(-1)[:16]
     resultat = rgb_img_to_array(Image.open("result.png")).reshape(-1)[:16]
