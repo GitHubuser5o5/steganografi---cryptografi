@@ -72,4 +72,9 @@ if __name__ == "__main__":
     print("")
 
     save_embedded_img(embed_bits(img, text))
-    print(rgb_img_to_array(Image.open("result.png")).reshape(-1)[:16])
+
+    original = rgb_img_to_array(img).reshape(-1)[:16]
+    resultat = rgb_img_to_array(Image.open("result.png")).reshape(-1)[:16]
+    print("Original:", original)
+    print("Resultat:", resultat)
+    print("Forskel:  ", resultat.astype(int) - original.astype(int))
