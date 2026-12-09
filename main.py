@@ -62,7 +62,7 @@ if __name__ == "__main__":
     
     print("")
 
-    img = Image.open("hotensia.png")
+    img = Image.open("flowers.png")
     print(rgb_img_to_array(img).shape)
 
     print("")
