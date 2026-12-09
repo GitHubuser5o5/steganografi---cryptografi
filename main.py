@@ -3,7 +3,11 @@ import numpy as np
 #Python Imaging Library (PIL) bruges til at arbejde med billeder.
 from PIL import Image
 
+HEADER_BITS = 32
 
+
+
+#Hjælpefunktioner
 def text_to_bits(text):
     #lav tekst om til et array af bits
     text_in_bytes = text.encode("utf-8")
@@ -15,6 +19,7 @@ def bits_to_text(bits):
     text_byte_array = np.packbits(bits)
     text_in_bytes = text_byte_array.tobytes()
     return text_in_bytes.decode("utf-8")
+
 
 def rgb_img_to_array(img):
     #convertere billed til array, kun med RGB
