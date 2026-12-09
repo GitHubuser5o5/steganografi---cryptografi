@@ -55,14 +55,14 @@ def check_input_against_img(img, text):
         raise ValueError("image too small for input text")
 
 ##test box
-if __name__ == "__main__":
+if 1 == 1:
     text = "hi"
     print(text)
     print(text_to_bits(text))
     
     print("")
 
-    img = Image.open("flowers.png")
+    img = Image.open("hotensia.png")
     print(rgb_img_to_array(img).shape)
 
     print("")
