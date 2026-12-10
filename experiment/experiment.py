@@ -4,8 +4,8 @@ import numpy as np
 from PIL import Image
 
 
-from lsb import embed_bytes
-from steganalysis import chi_square_attack
+from experiment.lsb import embed_bytes
+from experiment.steganalysis import chi_square_attack
 
 
 #Vi indsætter vores billede ind
@@ -23,7 +23,7 @@ stego_image = embed_bytes(payload, image)
 # Chi-square analyserer det nye billede:
 result = chi_square_attack(stego_image)
 
-# Her vælger I, hvilke resultater I vil se i terminalen:
+# Her vælger vi, hvilke resultater vi vil gerne se i terminalen:
 print("Beskedens længde i bytes:", len(payload))
 print("Chi-square-statistik:", result["statistic"])
 print("p-værdi:", result["overall_p"])
