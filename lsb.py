@@ -38,6 +38,7 @@ def capacity_bits(image: np.ndarray) -> int:
 
 
 
+
 #LSB: Gemme Data
     #Gemmer data i billedets mindst betydende bits (LSB).
     #Først gemmes en 32-bit header med dataens længde, derefter gemmes selve dataen.

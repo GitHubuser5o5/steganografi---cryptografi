@@ -3,9 +3,6 @@ import numpy as np
 #Python Imaging Library (PIL) bruges til at arbejde med billeder.
 from PIL import Image
 
-HEADER_BITS = 32
-
-
 
 #Hjælpefunktioner
 def text_to_bits(text):
@@ -60,11 +57,15 @@ def check_input_against_img(img, text):
         raise ValueError("image too small for input text")
 
 ##test box
-if 1 == 1:
+if __name__ == "__main__":
     text = "hi"
-    print(text)
     print(text_to_bits(text))
     
+    print("")
+
+    bits = text_to_bits(text)
+    print(bits_to_text(bits))
+
     print("")
 
     img = Image.open("hotensia.png")
