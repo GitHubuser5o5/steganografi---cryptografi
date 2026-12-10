@@ -9,12 +9,11 @@ from experiment.steganalysis import chi_square_attack
 
 
 #Vi indsætter vores billede ind
-image = np.array(Image.open("hotensia.png").convert("RGB"))
-
+image = np.array(Image.open("experiment/mus.png").convert("RGB"))
 
 #Bagefter, indsætter vi vores hemmelige besked og ganger den med en decimal tal (det betyder bare vores hemmelige besked skrives 10 gange efter hinanden)
-Secret_Message= "cybersecurity is fun" * 10
-payload = Secret_Message.encode("utf-8")
+secret_message = "cybersecurity is fun" * 2400
+payload = secret_message.encode("utf-8")
 
 
 #Nu skal LSB indsætte beskeden og giver et nyt samling af rgb værdier tilbage
@@ -24,7 +23,26 @@ stego_image = embed_bytes(payload, image)
 result = chi_square_attack(stego_image)
 
 # Her vælger vi, hvilke resultater vi vil gerne se i terminalen:
-print("Beskedens længde i bytes:", len(payload))
-print("Chi-square-statistik:", result["statistic"])
-print("p-værdi:", result["overall_p"])
-print("Er muligvis stego:", result["is_stego"])
+#Her er forklaringer på hvad linjerne står for:)
+
+# Viser størrelsen på den skjulte besked i bytes.
+print("Message length (bytes):", len(payload))
+
+# Viser hvor meget billedets observerede pixelpar afviger fra den forventede, ligelige fordeling mellem lige og ulige farvevær
+print("Chi-square-statistic:", result["statistic"])
+
+# Viser p-værdien for hele billedet samlet. En lav værdi betyder, at hele billedet ikke ligner den forventede ligelige fordeling.
+print("Overall p-value:", result["overall_p"])
+
+# Viser den højeste p-værdi blandt billedets mindre regioner. En høj værdi kan betyde, at netop dette område er mere LSB-lignende.
+print("Highest regional p-value:", result["highest_region_p"])
+
+# Viser p-værdien for hver enkelt region i billedet. Det hjælper med at se, hvilke dele af billedet der muligvis er påvirket af LSB-embedding.
+print("P-value for each region:", result["region_probabilities"])
+
+
+# Viser True, hvis den højeste regions-p-værdi er over den valgte grænse. True betyder "muligvis stego" og er ikke et sikkert bevis.
+print("Possibly stego?:", result ["possibly_stego"])
+
+
+

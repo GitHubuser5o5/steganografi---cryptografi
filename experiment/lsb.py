@@ -1,14 +1,11 @@
 import numpy as np
 
-#Python Imaging Library (PIL) bruges til at arbejde med billeder.
-from PIL import Image
-
 #Konstanter
 HEADER_BITS = 32
 
 
 #Hjælpefunktioner: Bytes og Bits
-    # Konverterer data fra bytes til 0'er og 1'er, så de kan gemmes i billedets LSB'er.
+# Konverterer data fra bytes til 0'er og 1'er, så de kan gemmes i billedets LSB'er.
 def bytes_to_bits(data: bytes) -> np.ndarray:
     arr = np.frombuffer(data, dtype=np.uint8)
     return np.unpackbits(arr)

@@ -4,7 +4,7 @@ from scipy.stats import chi2
 # Grænse, der bruges til en forsigtig vurdering.
 # En høj p-værdi betyder ikke bevis for steganografi, men at lige og ulige
 # farveværdier er forholdsvis ens fordelt.
-CHI_SQUARE_THRESHOLD = 0.05
+CHI_SQUARE_THRESHOLD = 0.5
 
 
 # Tæller hvor mange gange hver mulig farveværdi fra 0 til 255 forekommer.
@@ -40,7 +40,8 @@ def chi_square_p(values: np.ndarray) -> tuple[float, float, int]:
         ((observed_odd - exp) ** 2 / exp)))
 
     df = int(mask.sum()) 
-    # Omregner chi-square-statistikken til en p-værdi.
+    p = float(chi2.sf(statistic, df))
+    return p, statistic, df
 
 
 
@@ -49,16 +50,17 @@ def chi_square_p(values: np.ndarray) -> tuple[float, float, int]:
 def chi_square_attack(image: np.ndarray, n_regions: int = 8) -> dict[str, object]:
     color = np.array(image).astype(np.uint8).ravel()
     overall_p, statistic, df = chi_square_p(color)
+
 # Deler billedets farveværdier i mindre områder og beregner en p-værdi
 # for hvert område. Det kan vise, om nogle dele af billedet ser mere
 # LSB-påvirkede ud end andre.
     region_ps = [chi_square_p(region)[0] for region in np.array_split(color, n_regions)]
-    mean_region_p = float(np.mean(region_ps))
+    highest_region_p = float(np.max(region_ps))
     return {
         "overall_p": overall_p,
         "statistic": statistic,
         "df": df,
         "region_probabilities": region_ps,
-        "mean_region_p": mean_region_p,
-        "possibly_stego": mean_region_p > CHI_SQUARE_THRESHOLD,
+        "highest_region_p": highest_region_p,
+        "possibly_stego": highest_region_p > CHI_SQUARE_THRESHOLD,
         }
