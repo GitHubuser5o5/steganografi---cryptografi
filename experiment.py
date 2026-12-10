@@ -1,0 +1,30 @@
+import numpy as np
+
+#Python Imaging Library (PIL) bruges til at arbejde med billeder.
+from PIL import Image
+
+
+from lsb import embed_bytes
+from steganalysis import chi_square_attack
+
+
+#Vi indsætter vores billede ind
+image = np.array(Image.open("hotensia.png").convert("RGB"))
+
+
+#Bagefter, indsætter vi vores hemmelige besked og ganger den med en decimal tal (det betyder bare vores hemmelige besked skrives 10 gange efter hinanden)
+Secret_Message= "cybersecurity is fun" * 10
+payload = Secret_Message.encode("utf-8")
+
+
+#Nu skal LSB indsætte beskeden og giver et nyt samling af rgb værdier tilbage
+stego_image = embed_bytes(payload, image)
+
+# Chi-square analyserer det nye billede:
+result = chi_square_attack(stego_image)
+
+# Her vælger I, hvilke resultater I vil se i terminalen:
+print("Beskedens længde i bytes:", len(payload))
+print("Chi-square-statistik:", result["statistic"])
+print("p-værdi:", result["overall_p"])
+print("Er muligvis stego:", result["is_stego"])
