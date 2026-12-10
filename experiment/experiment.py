@@ -13,7 +13,7 @@ image = np.array(Image.open("hotensia.png").convert("RGB"))
 
 
 #Bagefter, indsætter vi vores hemmelige besked og ganger den med en decimal tal (det betyder bare vores hemmelige besked skrives 10 gange efter hinanden)
-Secret_Message= "cybersecurity is fun" * 10
+Secret_Message= "cybersecurity is fun" * 1170
 payload = Secret_Message.encode("utf-8")
 
 
@@ -22,9 +22,11 @@ stego_image = embed_bytes(payload, image)
 
 # Chi-square analyserer det nye billede:
 result = chi_square_attack(stego_image)
-
+ 
 # Her vælger vi, hvilke resultater vi vil gerne se i terminalen:
 print("Beskedens længde i bytes:", len(payload))
 print("Chi-square-statistik:", result["statistic"])
 print("p-værdi:", result["overall_p"])
-print("Er muligvis stego:", result["is_stego"])
+print("Er muligvis stego:", result["possibly_stego"])
+print("Gennemsnit af 8 omraader:", result["mean_region_p"])
+print("Rent billede:", chi_square_attack(image)["mean_region_p"])

@@ -42,6 +42,9 @@ def chi_square_p(values: np.ndarray) -> tuple[float, float, int]:
     df = int(mask.sum()) 
     # Omregner chi-square-statistikken til en p-værdi.
 
+    p = float(1.0 - chi2.cdf(statistic, df))
+    return p, statistic, df
+    # 
 
 
 # Flader billedets RGB-værdier ud til én lang række af tal fra 0 til 255.
