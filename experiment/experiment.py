@@ -9,11 +9,12 @@ from experiment.steganalysis import chi_square_attack
 
 
 #Vi indsætter vores billede ind
-image = np.array(Image.open("hotensia.png").convert("RGB"))
+image = np.array(Image.open("experiment/mus.png").convert("RGB"))
+print("Kapacitet i bytes:", (image.size - 32) // 8)
 
 
 #Bagefter, indsætter vi vores hemmelige besked og ganger den med en decimal tal (det betyder bare vores hemmelige besked skrives 10 gange efter hinanden)
-Secret_Message= "cybersecurity is fun" * 1170
+Secret_Message= "cybersecurity is fun" * 2400
 payload = Secret_Message.encode("utf-8")
 
 
@@ -30,3 +31,5 @@ print("p-værdi:", result["overall_p"])
 print("Er muligvis stego:", result["possibly_stego"])
 print("Gennemsnit af 8 omraader:", result["mean_region_p"])
 print("Rent billede:", chi_square_attack(image)["mean_region_p"])
+print("Rent billede statistik:", chi_square_attack(image)["statistic"])
+print(f"Fyldning: {len(payload) / ((image.size - 32) // 8) * 100:.1f}%")
