@@ -120,7 +120,7 @@ def extract_bytes(image: np.ndarray) -> bytes:
 
 
 # test box
-if 1 == 1:  
+if __name__ == "__main__":
     text = "hi"
 
     img = Image.open("mus.png")

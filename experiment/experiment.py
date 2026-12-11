@@ -2,8 +2,7 @@ import numpy as np
 from PIL import Image
 
 from experiment.steganalysis import chi_square_attack
-from experiment.main import embed_bytes, extract_bytes, capacity_bits
-
+from experiment.lsb import embed_bytes, extract_bytes, capacity_bits
 
 # Åbner cover-billedet som et RGB-array
 image = np.array(Image.open("experiment/mus.png").convert("RGB"))
