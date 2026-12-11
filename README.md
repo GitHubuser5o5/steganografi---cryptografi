@@ -44,11 +44,11 @@ pip install -r requirements.txt
 
 ## Forfatter
 
-**Lukas Leander Rejmers** – [GitHub](https://github.com/GitHubuser5o5) | 
-**Thomas Dahl Mosegaard** – [GitHub](https://github.com/thomasmosegaard2-a11y) | 
-**Aybüke Sema Basbozkurt** – [GitHub](https://github.com/aybuke2026) | 
-**Jógvan Harryson** – [GitHub](https://github.com/RoyalTsundere) | 
-**Nicklas Emil Løvgreen Kirkegaard** – [GitHub](https://github.com/ChurchFarm) | 
+- **Lukas Leander Rejmers** – [GitHub](https://github.com/GitHubuser5o5)
+- **Thomas Dahl Mosegaard** – [GitHub](https://github.com/thomasmosegaard2-a11y)
+- **Aybüke Sema Basbozkurt** – [GitHub](https://github.com/aybuke2026)
+- **Jógvan Harryson** – [GitHub](https://github.com/RoyalTsundere)
+- **Nicklas Emil Løvgreen Kirkegaard** – [GitHub](https://github.com/ChurchFarm)
 
 ---
 
