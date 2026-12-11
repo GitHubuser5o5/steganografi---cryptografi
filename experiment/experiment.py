@@ -37,5 +37,3 @@ print("Overall p-value:", result["overall_p"])
 print("Highest regional p-value:", result["highest_region_p"])
 print("Possibly stego?:", result["possibly_stego"])
 print(f"Fyldning: {len(payload) / max_payload_bytes * 100:.1f}%")
-
-
