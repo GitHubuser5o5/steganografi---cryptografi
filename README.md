@@ -13,7 +13,7 @@
 
 ---
 
-## Funktion
+## Funktioner
 
 - gemme data i et png
 - chi square angrab mod billeder
