@@ -122,7 +122,7 @@ def extract_bytes(image: np.ndarray) -> bytes:
 # test box
 if __name__ == "__main__":
     text = input("skriv hemmlig besked: ")
-
+    
     img = Image.open("mus.png")
     img_array = rgb_img_to_array(img)
 
