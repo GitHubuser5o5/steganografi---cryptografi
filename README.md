@@ -3,7 +3,7 @@
 
 # P1
 
-**et program til at skjule og ekstrahere data i billedere, via stenografi og cryptering.**
+**et program til at skjule data i billedere, via stenografi. og teste billede med chi square**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -13,10 +13,11 @@
 
 ---
 
-## Funktioner
+## Funktion
 
-- gemme og ekstrahere data i billeder ved LSB
-- cryptere og decryptere data før det gemmes i billedet
+- gemme data i et png
+- chi square angrab mod billeder
+
 
 <!--
 ## Screenshots
@@ -35,8 +36,8 @@ pip install -r requirements.txt
 
 ## Roadmap
 
-- [ ] LSB funktionalitet
-- [ ] cryptering
+- [x] LSB funktionalitet
+- [x] chi square test
 - [ ] simpel GUI
 - [ ] fancy GUI
 
@@ -44,7 +45,9 @@ pip install -r requirements.txt
 ## Forfatter
 
 **Lukas Leander Rejmers** – [GitHub](https://github.com/GitHubuser5o5)
-
+**x x x** – [GitHub](https://github.com/thomasmosegaard2-a11y)
+**x x x** – [GitHub](https://github.com/aybuke2026)
+**Jógvan Harryson** – [GitHub](https://github.com/RoyalTsundere)
 
 ---
 
