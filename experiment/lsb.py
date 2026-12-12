@@ -94,13 +94,7 @@ if __name__ == "__main__":
     print("Billedets form:", img_array.shape)
     print("Tekst som bits:", text_to_bits(text))
 
-    # Beskeden skal bruge 32 bits til headeren
-    # plus 8 bits for hver byte i teksten
-    needed_bits = HEADER_BITS + len(text.encode("utf-8")) * 8
-
-    if needed_bits > img_array.size:
-        raise ValueError("Image too small for input text")
-
+    
     # Vigtigt: Brug den nye funktion med header
     new_img = embed_bytes(text.encode("utf-8"), img_array)
     save_embedded_img(new_img)
