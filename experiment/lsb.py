@@ -11,12 +11,6 @@ def text_to_bits(text):
     text_byte_array = np.frombuffer(text_in_bytes, dtype=np.uint8)
     return np.unpackbits(text_byte_array)
 
-def bits_to_text(bits):
-    #lav et array af bits om til tekst
-    text_byte_array = np.packbits(bits)
-    text_in_bytes = text_byte_array.tobytes()
-    return text_in_bytes.decode("utf-8")
-
 
 def rgb_img_to_array(img):
     #convertere billed til array, kun med RGB
@@ -59,9 +53,6 @@ def bits_to_int(bits: np.ndarray) -> int:
     return value
 
 
-def capacity_bits(image: np.ndarray) -> int:
-    return int(np.asarray(image).size - HEADER_BITS)
-
 
 def embed_bytes(data: bytes, image: np.ndarray) -> np.ndarray:
     img = np.asarray(image, dtype=np.uint8)
@@ -95,7 +86,7 @@ def extract_bytes(image: np.ndarray) -> bytes:
 
 # test box
 if __name__ == "__main__":
-    text = input("skriv hemmlig besked: ")
+    text = input("Skriv din hemmelige besked: ")
     
     img = Image.open("mus.png")
     img_array = rgb_img_to_array(img)
