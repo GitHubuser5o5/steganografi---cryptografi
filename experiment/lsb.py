@@ -17,7 +17,7 @@ def rgb_img_to_array(img):
     img = img.convert("RGB")
     return np.array(img)
 
-
+# Gemmer det nye billede med den indlejrede besked
 def save_embedded_img(new_img):
     result = Image.fromarray(new_img)
     result.save("result.png")
@@ -88,25 +88,25 @@ def extract_bytes(image: np.ndarray) -> bytes:
 if __name__ == "__main__":
     text = input("Skriv din hemmelige besked: ")
     
-    img = Image.open("mus.png")
-    img_array = rgb_img_to_array(img)
+    img_mus = Image.open("mus.png")
+    img_array_mus = rgb_img_to_array(img_mus)
 
-    print("Billedets form:", img_array.shape)
+    print("Billedets form:", img_array_mus.shape)
     print("Tekst som bits:", text_to_bits(text))
 
     
     # Vigtigt: Brug den nye funktion med header
-    new_img = embed_bytes(text.encode("utf-8"), img_array)
-    save_embedded_img(new_img)
+    new_img_stego = embed_bytes(text.encode("utf-8"), img_array_mus)
+    save_embedded_img(new_img_stego)
 
     # Åbn det færdige stego-billede og læs beskeden ud igen
     result_array = rgb_img_to_array(Image.open("result.png"))
     hidden_message = extract_bytes(result_array).decode("utf-8")
 
-    original = img_array.reshape(-1)[:16]
+    original = img_array_mus.reshape(-1)[:16]
     resultat = result_array.reshape(-1)[:16]
 
     print("Original:", original)
     print("Resultat:", resultat)
-    print("Forskel:  ", resultat.astype(int) - original.astype(int))
+    print("Forskel:", resultat.astype(int) - original.astype(int))
     print("Udtrukket tekst:", hidden_message)
