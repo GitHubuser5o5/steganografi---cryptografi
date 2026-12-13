@@ -6,14 +6,14 @@ from PIL import Image
 
 #Hjælpefunktioner
 def text_to_bits(text):
-    #lav tekst om til et array af bits
+    #Lav tekst om til et array af bits
     text_in_bytes = text.encode("utf-8")
     text_byte_array = np.frombuffer(text_in_bytes, dtype=np.uint8)
     return np.unpackbits(text_byte_array)
 
 
 def rgb_img_to_array(img):
-    #convertere billed til array, kun med RGB
+    #Konverterer billedet til array, kun med RGB
     img = img.convert("RGB")
     return np.array(img)
 
@@ -57,7 +57,7 @@ def bits_to_int(bits: np.ndarray) -> int:
 def embed_bytes(data: bytes, image: np.ndarray) -> np.ndarray:
     img = np.asarray(image, dtype=np.uint8)
 
-    # Header = hvor lang beskeden er
+    # Header = Hvor lang beskeden er.
     header_bits = int_to_bits(len(data), HEADER_BITS)
     bits = np.concatenate([header_bits, bytes_to_bits(data)])
 
@@ -86,7 +86,7 @@ def extract_bytes(image: np.ndarray) -> bytes:
 
 # test box
 if __name__ == "__main__":
-    text = input("Skriv din hemmelige besked: ")
+    text = input("Skriv din hemmelige besked:")
     
     img_mus = Image.open("mus.png")
     img_array_mus = rgb_img_to_array(img_mus)
