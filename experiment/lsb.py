@@ -23,6 +23,9 @@ def save_embedded_img(new_img):
     result.save("result.png")
     return 1
 
+def capacity_bits(image: np.ndarray) -> int:
+    return int(np.asarray(image).size - HEADER_BITS)
+
 
 # Gemmer beskedens længde i de første 32 LSB'er
 HEADER_BITS = 32

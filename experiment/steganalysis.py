@@ -63,4 +63,5 @@ def chi_square_attack(image: np.ndarray, n_regions: int = 8) -> dict[str, object
         "region_probabilities": region_ps,
         "highest_region_p": highest_region_p,
         "possibly_stego": highest_region_p > CHI_SQUARE_THRESHOLD,
+        
         }

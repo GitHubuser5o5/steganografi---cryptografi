@@ -8,7 +8,8 @@ from experiment.lsb import embed_bytes, extract_bytes, capacity_bits
 image = np.array(Image.open("experiment/mus.png").convert("RGB"))
 
 # Grundbeskeden er 20 bytes, når den kun indeholder almindelige engelske tegn
-secret_message = "cybersecurity is fun" * 1000
+secret_message = "cybersecurity is fun" * 338
+
 payload = secret_message.encode("utf-8")
 
 # Beregner maksimal payload i bytes
