@@ -39,7 +39,7 @@ def chi_square_p(values: np.ndarray) -> tuple[float, float, int]:
         ((observed_even - exp) ** 2 / exp) +
         ((observed_odd - exp) ** 2 / exp)))
 
-    df = int(mask.sum()) 
+    df = int(mask.sum()) - 1
     p = float(chi2.sf(statistic, df))
     return p, statistic, df
 
